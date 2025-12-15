@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPPO 手機寄修服務 | OPPO 台灣</title>
+    <style>
+        /* 复用之前的完美 CSS */
+        :root {
+            --oppo-green: #2AD181;
+            --nav-height: 60px;
+            --font-stack: "OPPOSans", "PingFang SC", sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-stack); background-color: #fff; color: #000; line-height: 1.5; }
+        a { text-decoration: none; color: inherit; }
+        
+        .navbar {
+            height: var(--nav-height);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 24px; border-bottom: 1px solid rgba(0,0,0,0.05);
+            position: sticky; top: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); z-index: 1000;
+        }
+        .logo img { height: 24px; width: auto; }
+        .nav-menu { display: flex; gap: 32px; font-size: 14px; font-weight: 500; cursor: pointer; }
+        
+        .hero {
+            height: 480px; background: #f2f2f2; position: relative;
+            display: flex; align-items: center; justify-content: center; overflow: hidden;
+        }
+        .hero-bg-img {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1586769852044-692d6e3703f0?q=80&w=2574&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+            filter: grayscale(100%) brightness(1.1) opacity(0.15);
+        }
+        .hero-content { position: relative; z-index: 2; text-align: center; }
+        .hero-title { font-size: 48px; font-weight: 600; margin-bottom: 12px; }
+        .hero-subtitle { font-size: 18px; color: #666; margin-bottom: 40px; }
+
+        .service-entries { display: flex; gap: 20px; justify-content: center; }
+        .entry-card {
+            background: #fff; padding: 24px 40px; border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08); text-align: center;
+            cursor: pointer; transition: 0.3s; min-width: 160px;
+            display: flex; flex-direction: column; align-items: center; gap: 12px;
+        }
+        .entry-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.12); }
+        .icon-box { width: 48px; height: 48px; background: #f7f7f7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        .btn-primary { background: #000; color: #fff; border-radius: 99px; padding: 8px 24px; font-size: 14px; margin-top: 8px; }
+
+        .process-section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        .process-steps { display: flex; justify-content: space-between; position: relative; }
+        .process-steps::before { content: ''; position: absolute; top: 25px; left: 50px; right: 50px; height: 2px; background: #eee; z-index: 0; }
+        .step-item { position: relative; z-index: 1; text-align: center; width: 25%; background: #fff; padding: 0 10px; }
+        .step-num { width: 50px; height: 50px; background: #fff; border: 2px solid #000; border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; transition: 0.3s; }
+        .step-item:hover .step-num { background: #000; color: #fff; }
+        
+        .footer { background: #000; color: #fff; padding: 40px 24px; font-size: 12px; text-align: center; margin-top: 60px; }
+
+        @media (max-width: 768px) {
+            .service-entries { flex-direction: column; width: 100%; padding: 0 20px; }
+            .process-steps { flex-direction: column; gap: 40px; }
+            .process-steps::before { display: none; }
+            .step-item { width: 100%; display: flex; align-items: center; gap: 20px; text-align: left; }
+            .step-num { margin: 0; flex-shrink: 0; }
+            .nav-menu { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <!-- 这里的 Logo 链接回主页 -->
+        <a href="index.html" class="logo">
+            <img src="https://image.oppo.com/content/dam/oppo/common/common/logo/logo-oppo.svg" alt="OPPO Logo">
+        </a>
+        <ul class="nav-menu">
+            <li>手機</li>
+            <li>平板電腦</li>
+            <li>耳機</li>
+            <li>關於 OPPO</li>
+            <li>客戶服務</li>
+        </ul>
+        <div style="font-size:14px; font-weight:bold;">寄修服務中心</div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-bg-img"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">寄修服務</h1>
+            <p class="hero-subtitle">足不出戶享受寄修服務，省時省心</p>
+            
+            <div class="service-entries">
+                <div class="entry-card" onclick="alert('申请功能开发中...')">
+                    <div class="icon-box">📝</div>
+                    <div class="entry-title">立即申請</div>
+                    <span class="btn-primary">去申請 ></span>
+                </div>
+                <div class="entry-card">
+                    <div class="icon-box">🔍</div>
+                    <div class="entry-title">維修進度</div>
+                    <span style="font-size:12px; color:#666; margin-top:8px;">查詢訂單 ></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="process-section">
+        <h2 style="text-align: center; margin-bottom: 60px; font-size: 32px;">寄修流程</h2>
+        <div class="process-steps">
+            <div class="step-item">
+                <div class="step-num">01</div>
+                <h3>填寄修單</h3>
+                <p style="font-size:14px; color:#888;">官網預約快遞上門</p>
+            </div>
+            <div class="step-item">
+                <div class="step-num">02</div>
+                <h3>上門取件</h3>
+                <p style="font-size:14px; color:#888;">順豐雙向免運費</p>
+            </div>
+            <div class="step-item">
+                <div class="step-num">03</div>
+                <h3>專業維修</h3>
+                <p style="font-size:14px; color:#888;">全程錄像監控</p>
+            </div>
+            <div class="step-item">
+                <div class="step-num">04</div>
+                <h3>寄回產品</h3>
+                <p style="font-size:14px; color:#888;">免費快遞到家</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>Copyright © 2025 OPPO. All rights reserved.</p>
+        <p style="margin-top:10px; opacity: 0.6;"><a href="index.html">返回 Reno15 官網主頁</a></p>
+    </footer>
+
+</body>
+</html>

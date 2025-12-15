@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPPO Reno15 - 蝶舞双生 | OPPO 官方网站</title>
+    <style>
+        /* --- 1. 核心变量 --- */
+        :root {
+            /* 配合海报的浅紫色氛围 */
+            --bg-gradient: linear-gradient(180deg, #fff 0%, #f4e7ff 100%);
+            --text-dark: #111;
+            --text-gray: #666;
+            --oppo-green: #2AD181;
+        }
+
+        /* --- 2. 基础重置 --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: "OPPOSans", "PingFang SC", sans-serif;
+            color: var(--text-dark);
+            background: #fff;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; }
+        img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        /* --- 3. 导航栏 --- */
+        .nav {
+            position: fixed;
+            top: 0; width: 100%; height: 60px;
+            /* 稍微增加一点透明度，让海报能透出来 */
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(20px);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 5%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+        .logo { font-weight: 900; font-size: 24px; font-style: italic; color: #2ea46d; cursor: pointer; }
+        .nav-links { display: flex; gap: 30px; font-size: 14px; font-weight: 500; }
+        
+        .service-link { color: var(--text-dark); position: relative; }
+        .service-link::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:2px; background:var(--oppo-green); transition:0.3s; }
+        .service-link:hover::after { width:100%; }
+
+        .nav-right a { 
+            background: #000; color: #fff; padding: 6px 18px; 
+            border-radius: 20px; font-size: 13px; transition: 0.3s;
+        }
+        .nav-right a:hover { transform: scale(1.05); }
+
+        /* --- 4. Hero 首屏 (新版：全屏海报) --- */
+        .hero {
+            position: relative;
+            width: 100%;
+            /* 自动高度，由图片决定，保证不裁切 */
+            height: auto;
+            min-height: 600px; 
+            padding-top: 60px; /* 避开导航栏 */
+            background: var(--bg-gradient);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            overflow: hidden;
+        }
+
+        .hero-banner-container {
+            width: 100%;
+            max-width: 2560px; /* 限制最大宽度，防止在大屏上过大 */
+            position: relative;
+        }
+
+        /* 海报图片样式 */
+        .hero-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            animation: fadeIn 1.5s ease;
+            /* 如果图片加载失败，显示灰色背景 */
+            background-color: #f0f0f0;
+        }
+
+        /* 叠加在海报上的购买按钮 */
+        .hero-cta {
+            position: absolute;
+            /* 根据海报文字位置定位 (通常在左侧) */
+            bottom: 15%; 
+            left: 10%;
+            background: rgba(0, 0, 0, 0.9);
+            color: #fff;
+            padding: 12px 36px;
+            font-size: 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(162, 98, 255, 0.3); /* 紫色光晕 */
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .hero-cta:hover {
+            transform: translateY(-3px) scale(1.02);
+            background: #222;
+            box-shadow: 0 15px 30px rgba(162, 98, 255, 0.4);
+        }
+
+        /* --- 5. 卖点网格 --- */
+        .features { padding: 80px 5%; max-width: 1400px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 40px; margin-bottom: 10px; }
+        
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        .card { background: #f5f5f5; border-radius: 30px; overflow: hidden; position: relative; height: 500px; cursor: pointer; }
+        .card.wide { grid-column: span 2; height: 600px; }
+        .card-img { width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .card:hover .card-img { transform: scale(1.05); }
+        .card-content { position: absolute; bottom: 0; left: 0; width: 100%; padding: 40px; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: #fff; z-index: 2; }
+
+        /* --- 6. 尊享服务板块 --- */
+        .service-section { padding: 80px 5%; background: #fff; border-top: 1px solid #eee; }
+        .service-container { max-width: 1200px; margin: 0 auto; }
+        .service-grid { display: flex; gap: 20px; margin-top: 40px; }
+        
+        .service-card {
+            flex: 1; background: #f9f9f9; border-radius: 20px; padding: 40px;
+            display: flex; flex-direction: column; align-items: flex-start; transition: 0.3s;
+            border: 1px solid transparent; text-decoration: none; color: inherit;
+        }
+        .service-card:hover { background: #fff; box-shadow: 0 10px 40px rgba(0,0,0,0.08); border-color: var(--oppo-green); transform: translateY(-5px); }
+        .service-icon { font-size: 40px; margin-bottom: 20px; }
+        .service-title { font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+        .service-desc { font-size: 14px; color: #888; margin-bottom: 30px; line-height: 1.6; }
+        .service-btn { padding: 8px 24px; border-radius: 20px; font-size: 14px; font-weight: 500; background: #e6e6e6; transition: 0.3s; }
+        .service-card:hover .service-btn { background: var(--oppo-green); color: #fff; }
+
+        /* --- Footer --- */
+        .footer { padding: 60px 40px; background: #f9f9f9; font-size: 12px; color: #999; text-align: center; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+            .card.wide { grid-column: span 1; height: 400px; }
+            .service-grid { flex-direction: column; }
+            .nav-links { display: none; }
+            /* 手机端按钮位置微调 */
+            .hero-cta { bottom: 10%; left: 50%; transform: translateX(-50%); width: 80%; justify-content: center; }
+            .hero-cta:hover { transform: translateX(-50%) scale(1.02); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav">
+        <div class="logo">OPPO</div>
+        <div class="nav-links">
+            <span>Reno15 系列</span>
+            <span>Find X7</span>
+            <span>OnePlus</span>
+            <a href="repair.html" class="service-link">服务与支持</a>
+        </div>
+        <div class="nav-right">
+            <a href="#">立即购买</a>
+        </div>
+    </nav>
+
+    <!-- 优化的 Hero 区域：使用海报图 -->
+    <section class="hero">
+        <div class="hero-banner-container">
+            <!-- 
+                ❗ 重要提示：
+                请将你下载或保存的【宋雨琦海报图片】重命名为 hero.jpg
+                并确保它和 index.html 在同一个文件夹内！
+            -->
+            <img src="hero.jpg" alt="OPPO Reno15 宋雨琦 形象大使" class="hero-img">
+            
+            <!-- 叠加的交互按钮 -->
+            <div class="hero-cta" onclick="alert('跳转到购买页面')">
+                立即购买 Reno15
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- 卖点板块 -->
+    <section class="features">
+        <div class="section-header">
+            <h2>超美小直屏</h2>
+            <p>一眼心动，手感轻薄</p>
+        </div>
+        <div class="grid">
+            <div class="card wide">
+                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop" class="card-img" alt="Texture">
+                <div class="card-content">
+                    <h3 class="card-title">全息光刻工艺</h3>
+                    <p>裸眼 3D 蝴蝶结，星光银边闪耀灵动。</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2670&auto=format&fit=crop" class="card-img" alt="Lens">
+                <div class="card-content"><h3 class="card-title">2 亿像素</h3><p>拍人拍景拍物，怎么拍都清晰。</p></div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1591370874773-6702e8f12fd8?q=80&w=2574&auto=format&fit=crop" class="card-img" alt="Chip">
+                <div class="card-content"><h3 class="card-title">天玑 8350</h3><p>满血性能，流畅 5 年。</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务板块 -->
+    <section class="service-section">
+        <div class="service-container">
+            <div class="section-header" style="text-align: left; margin-bottom: 30px;">
+                <h2>OPPO 专属服务</h2>
+                <p>为您的 Reno15 提供全方位保障</p>
+            </div>
+            
+            <div class="service-grid">
+                <a href="repair.html" class="service-card">
+                    <div class="service-icon">📦</div>
+                    <div class="service-title">寄修服务</div>
+                    <div class="service-desc">足不出户，顺丰上门取送。全程视频记录，原厂配件保障。</div>
+                    <div class="service-btn">立即申请 →</div>
+                </a>
+
+                <div class="service-card">
+                    <div class="service-icon">🛡️</div>
+                    <div class="service-title">屏碎保</div>
+                    <div class="service-desc">原厂屏幕换新，一年内意外碎屏免费更换一次。</div>
+                    <div class="service-btn">了解详情</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🔄</div>
+                    <div class="service-title">以旧换新</div>
+                    <div class="service-desc">Reno15 专属补贴，旧机最高抵扣 ¥1200。</div>
+                    <div class="service-btn">立即估价</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        Copyright © 2025 OPPO. All rights reserved.
+    </footer>
+
+</body>
+</html>
